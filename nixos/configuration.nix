@@ -3,8 +3,21 @@
 {
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
+  boot.consoleLogLevel = 3;
+  boot.kernelModules = [ "ntsync" ];
+  boot.extraModprobeConfig = ''
+    options cfg80211 ieee80211_regdom=US
+    options snd_hda_intel power_save=0
+  '';
+  boot.kernel.sysctl = {
+    "kernel.nmi_watchdog" = 0;
+    "kernel.sysrq" = 1;
+    "vm.page-cluster" = 0;
+    "vm.swappiness" = 150;
+  };
 
   networking.hostName = "nixos";
+  services.resolved.enable = true;
 
   time.timeZone = "America/Los_Angeles";
   i18n.defaultLocale = "en_US.UTF-8";
@@ -48,6 +61,18 @@
 
   services.btrfs.autoScrub.enable = true;
   zramSwap.enable = true;
+
+  systemd.settings.Manager.DefaultTimeoutStopSec = "10s";
+  systemd.user.settings.Manager.DefaultTimeoutStopSec = "10s";
+  systemd.oomd = {
+    enableSystemSlice = true;
+    enableUserSlices = true;
+  };
+  systemd.user.slices.session.sliceConfig.ManagedOOMPreference = "omit";
+
+  services.udev.extraRules = ''
+    ACTION=="add|change", SUBSYSTEM=="block", ENV{DEVTYPE}=="disk", ENV{ID_BUS}=="usb", ATTR{bdi/strict_limit}="1", ATTR{bdi/max_bytes}="16777216"
+  '';
 
   programs.fish.enable = true;
   programs.niri.enable = true;
