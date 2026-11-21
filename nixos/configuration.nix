@@ -45,6 +45,7 @@
   programs.niri.enable = true;
 
   environment.systemPackages = with pkgs; [
+    ghostty
     git
     vim
   ];

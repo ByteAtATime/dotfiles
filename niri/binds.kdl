@@ -20,7 +20,7 @@ binds {
 
     Mod+Q repeat=false { close-window; }
 
-    /-Mod+T hotkey-overlay-title="Open a Terminal: ghostty" { spawn-sh "ghostty --gtk-single-instance=true"; }
+    Mod+T hotkey-overlay-title="Open a Terminal: ghostty" { spawn-sh "ghostty --gtk-single-instance=true"; }
     /-Mod+F hotkey-overlay-title="Open a File Manager: nautilus" { spawn "nautilus"; }
     /-Mod+B hotkey-overlay-title="Open a Browser: brave" { spawn "brave"; }
     /-Super+Shift+F23 { spawn-sh "noctalia msg bar-toggle"; }
