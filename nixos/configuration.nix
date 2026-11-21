@@ -59,14 +59,30 @@
 
   environment.systemPackages = with pkgs; [
     bat
+    btop
+    duf
     eza
     fastfetch
+    fd
+    findutils
     fishPlugins.done
+    fzf
     ghostty
     git
     hwinfo
+    inxi
+    jq
+    lsof
+    pciutils
+    pv
+    ripgrep
+    rsync
+    tealdeer
+    unzip
+    usbutils
     vim
     wget
+    wl-clipboard
   ];
 
   system.stateVersion = "26.05";
