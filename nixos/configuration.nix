@@ -17,6 +17,7 @@
   };
 
   networking.hostName = "nixos";
+  networking.networkmanager.enable = true;
   services.resolved.enable = true;
 
   time.timeZone = "America/Los_Angeles";
@@ -26,7 +27,7 @@
   users.users.byte = {
     isNormalUser = true;
     shell = pkgs.fish;
-    extraGroups = [ "wheel" ];
+    extraGroups = [ "networkmanager" "wheel" ];
     openssh.authorizedKeys.keys = [
       "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGGBd5y+A2yWVQJzBHU+IyaFhA4jriG2KvOuRUffBWl8 ByteAtATime@proton.me"
     ];
