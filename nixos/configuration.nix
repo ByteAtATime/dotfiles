@@ -82,6 +82,14 @@
     presets = [ "pure-preset" ];
   };
 
+  services.displayManager.dux-greeter = {
+    enable = true;
+    compositor.name = "niri";
+    configHome = "/home/byte";
+  };
+
+  security.rtkit.enable = true;
+
   environment.systemPackages = with pkgs; [
     bat
     btop
