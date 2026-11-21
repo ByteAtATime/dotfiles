@@ -43,7 +43,7 @@ window-rule {
 
 // show background in overview
 layer-rule {
-  match namespace="^noctalia-wallpaper"
+  match namespace="^quickshell$"
   place-within-backdrop true
   background-effect {
     xray false

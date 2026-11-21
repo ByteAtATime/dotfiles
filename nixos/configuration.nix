@@ -51,6 +51,7 @@
 
   programs.fish.enable = true;
   programs.niri.enable = true;
+  programs.dux-shell.enable = true;
   programs.starship = {
     enable = true;
     presets = [ "pure-preset" ];
