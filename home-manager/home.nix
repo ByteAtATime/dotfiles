@@ -1,0 +1,22 @@
+{ config, ... }:
+
+let
+  dotfiles = path: config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/.dotfiles/${path}";
+in
+{
+  xdg.configFile = {
+    "fish/config.fish".source = dotfiles "home-manager/config.fish";
+    "ghostty/config.ghostty".source = dotfiles "home-manager/config.ghostty";
+    "niri".source = dotfiles "niri";
+  };
+
+  programs.git = {
+    enable = true;
+    settings.user = {
+      name = "ByteAtATime";
+      email = "hi@byteatatime.dev";
+    };
+  };
+
+  home.stateVersion = "26.11";
+}

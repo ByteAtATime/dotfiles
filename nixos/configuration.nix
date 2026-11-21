@@ -19,6 +19,12 @@
     ];
   };
 
+  home-manager = {
+    useGlobalPkgs = true;
+    useUserPackages = true;
+    users.byte = ../home-manager/home.nix;
+  };
+
   services.openssh = {
     enable = true;
     settings = {
