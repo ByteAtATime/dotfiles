@@ -8,6 +8,10 @@ in
     "fish/config.fish".source = dotfiles "home-manager/config.fish";
     "ghostty/config.ghostty".source = dotfiles "home-manager/config.ghostty";
     "niri".source = dotfiles "niri";
+    "electron-flags.conf".text = ''
+      --enable-features=UseOzonePlatform
+      --ozone-platform=wayland
+    '';
   };
 
   programs.git = {
