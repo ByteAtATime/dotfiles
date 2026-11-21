@@ -42,6 +42,8 @@
   services.btrfs.autoScrub.enable = true;
   zramSwap.enable = true;
 
+  programs.niri.enable = true;
+
   environment.systemPackages = with pkgs; [
     git
     vim

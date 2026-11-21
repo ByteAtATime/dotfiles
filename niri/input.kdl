@@ -1,0 +1,13 @@
+input {
+    keyboard {
+        xkb {
+            layout "us,us"
+            variant "altgr-intl,colemak"
+            options "grp:alt_altgr_toggle"
+        }
+        repeat-delay 375
+        repeat-rate 50
+    }
+
+    focus-follows-mouse max-scroll-amount="0%"
+}

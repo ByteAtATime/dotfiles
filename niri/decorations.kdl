@@ -1,0 +1,57 @@
+animations {
+  slowdown 0.7
+
+  workspace-switch {
+    /-skip-intermediate-workspaces
+  }
+}
+
+window-rule {
+    geometry-corner-radius 10
+    clip-to-geometry true
+
+    background-effect {
+        blur true
+        // TODO: disable x-ray
+        // it currently breaks during window launch/close
+        xray false
+    }
+}
+
+blur {
+    passes 3
+    offset 3
+    noise 0.02
+    saturation 1.5
+}
+
+layout {
+    background-color "transparent"
+
+    focus-ring {
+        width 3
+    }
+}
+
+prefer-no-csd
+
+// https://github.com/zed-industries/zed/issues/50447
+window-rule {
+    match app-id="^*$"
+    draw-border-with-background false
+}
+
+// show background in overview
+layer-rule {
+  match namespace="^noctalia-wallpaper"
+  place-within-backdrop true
+  background-effect {
+    xray false
+  }
+}
+
+overview {
+  workspace-shadow {
+    off
+  }
+}
