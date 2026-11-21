@@ -118,5 +118,15 @@
     wl-clipboard
   ];
 
+  fonts.packages = with pkgs; [
+    inter
+    jetbrains-mono
+    nerd-fonts.jetbrains-mono
+    noto-fonts
+    noto-fonts-cjk-sans
+    noto-fonts-cjk-serif
+    noto-fonts-color-emoji
+  ];
+
   system.stateVersion = "26.05";
 }
