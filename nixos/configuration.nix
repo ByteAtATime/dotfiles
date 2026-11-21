@@ -12,6 +12,7 @@
 
   users.users.byte = {
     isNormalUser = true;
+    shell = pkgs.fish;
     extraGroups = [ "wheel" ];
     openssh.authorizedKeys.keys = [
       "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGGBd5y+A2yWVQJzBHU+IyaFhA4jriG2KvOuRUffBWl8 ByteAtATime@proton.me"
@@ -42,12 +43,19 @@
   services.btrfs.autoScrub.enable = true;
   zramSwap.enable = true;
 
+  programs.fish.enable = true;
   programs.niri.enable = true;
 
   environment.systemPackages = with pkgs; [
+    bat
+    eza
+    fastfetch
+    fishPlugins.done
     ghostty
     git
+    hwinfo
     vim
+    wget
   ];
 
   system.stateVersion = "26.05";
