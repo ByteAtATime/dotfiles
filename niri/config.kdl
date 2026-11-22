@@ -1,3 +1,13 @@
+include "dms/outputs.kdl"
+include "dms/input.kdl"
+include "dms/cursor.kdl"
+include "dms/layout.kdl"
+include "dms/colors.kdl"
+include "dms/alttab.kdl"
+include "dms/wpblur.kdl"
+include "dms/windowrules.kdl"
+include "dms/binds.kdl"
+
 include "workspaces.kdl"
 include "binds.kdl"
 include "monitors.kdl"

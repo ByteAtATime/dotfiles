@@ -3,8 +3,23 @@
     "niri"
   ],
   "configVersion": 42,
-  "connectedFrameBarStyleBackups": {},
-  "frameEnabled": false,
+  "connectedFrameBarStyleBackups": {
+    "default": {
+      "shadowIntensity": 0,
+      "squareCorners": false,
+      "attachToScreenEdge": false,
+      "gothCornersEnabled": false,
+      "borderEnabled": false
+    },
+    "dot1795303073511": {
+      "shadowIntensity": 0,
+      "squareCorners": false,
+      "attachToScreenEdge": false,
+      "gothCornersEnabled": false,
+      "borderEnabled": false
+    }
+  },
+  "frameEnabled": true,
   "barConfigs": [
     {
       "id": "default",
@@ -30,6 +45,10 @@
         },
         {
           "id": "focusedWindow",
+          "enabled": true
+        },
+        {
+          "id": "runningApps",
           "enabled": true
         }
       ],
@@ -313,5 +332,7 @@
   "notificationDedupeEnabled": false,
   "fontScale": 1,
   "currentThemeName": "purple",
-  "currentThemeCategory": "generic"
+  "currentThemeCategory": "generic",
+  "blurBorderEnabled": false,
+  "niriLayoutGapsOverride": 16
 }
