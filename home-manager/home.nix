@@ -1,7 +1,8 @@
 { config, pkgs, ... }:
 
 let
-  dotfiles = path: config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/.dotfiles/${path}";
+  dotfiles =
+    path: config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/.dotfiles/${path}";
   flake = ''builtins.getFlake "${config.home.homeDirectory}/.dotfiles"'';
 in
 {

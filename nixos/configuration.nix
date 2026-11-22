@@ -33,7 +33,10 @@
   users.users.byte = {
     isNormalUser = true;
     shell = pkgs.fish;
-    extraGroups = [ "networkmanager" "wheel" ];
+    extraGroups = [
+      "networkmanager"
+      "wheel"
+    ];
     openssh.authorizedKeys.keys = [
       "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGGBd5y+A2yWVQJzBHU+IyaFhA4jriG2KvOuRUffBWl8 ByteAtATime@proton.me"
     ];
@@ -57,7 +60,10 @@
   nixpkgs.config.allowUnfree = true;
 
   nix.settings = {
-    experimental-features = [ "nix-command" "flakes" ];
+    experimental-features = [
+      "nix-command"
+      "flakes"
+    ];
     trusted-users = [ "@wheel" ];
     auto-optimise-store = true;
   };
