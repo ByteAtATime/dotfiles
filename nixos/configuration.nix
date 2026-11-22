@@ -69,6 +69,7 @@
   };
 
   services.btrfs.autoScrub.enable = true;
+  services.gvfs.enable = true;
   zramSwap.enable = true;
 
   systemd.settings.Manager.DefaultTimeoutStopSec = "10s";
@@ -95,6 +96,10 @@
     enable = true;
     binfmt = true;
   };
+  programs.nautilus-open-any-terminal = {
+    enable = true;
+    terminal = "ghostty";
+  };
 
   services.displayManager.dux-greeter = {
     enable = true;
@@ -120,6 +125,7 @@
     inxi
     jq
     lsof
+    nautilus
     pciutils
     pv
     ripgrep
@@ -130,6 +136,7 @@
     vim
     wget
     wl-clipboard
+    zed-editor
   ];
 
   fonts.packages = with pkgs; [
