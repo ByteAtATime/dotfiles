@@ -135,7 +135,6 @@
     vim
     wget
     wl-clipboard
-    zed-editor
   ];
 
   fonts.packages = with pkgs; [

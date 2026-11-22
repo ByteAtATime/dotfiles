@@ -1,7 +1,8 @@
-{ config, ... }:
+{ config, pkgs, ... }:
 
 let
   dotfiles = path: config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/.dotfiles/${path}";
+  flake = ''builtins.getFlake "${config.home.homeDirectory}/.dotfiles"'';
 in
 {
   xdg.configFile = {
@@ -20,6 +21,78 @@ in
     settings.user = {
       name = "ByteAtATime";
       email = "hi@byteatatime.dev";
+    };
+  };
+
+  programs.zed-editor = {
+    enable = true;
+    extensions = [
+      "html"
+      "toml"
+      "dockerfile"
+      "sql"
+      "material-icon-theme"
+      "svelte"
+      "nix"
+      "proto"
+      "graphql"
+      "docker-compose"
+      "fish"
+      "kdl"
+    ];
+    extraPackages = with pkgs; [
+      nixd
+      nixfmt
+    ];
+    userSettings = {
+      vim_mode = true;
+      vim.toggle_relative_line_numbers = true;
+      base_keymap = "JetBrains";
+      autosave = "on_focus_change";
+      cli_default_open_behavior = "existing_window";
+      edit_predictions.provider = "copilot";
+      diagnostics.inline.enabled = true;
+      minimap.show = "always";
+      telemetry = {
+        diagnostics = true;
+        metrics = false;
+        anthropic_retention = false;
+      };
+      ui_font_size = 16;
+      buffer_font_size = 15;
+      buffer_font_family = "JetBrains Mono";
+      terminal.font_family = "JetBrainsMono Nerd Font";
+      icon_theme = "Material Icon Theme";
+      theme = {
+        mode = "system";
+        light = "DankShell Light Transparent";
+        dark = "DankShell Dark Transparent";
+      };
+      theme_overrides = {
+        "DankShell Light Transparent".background = "#00000000";
+        "DankShell Dark Transparent".background = "#00000000";
+      };
+      agent_servers.opencode = {
+        type = "registry";
+        default_config_options.mode = "plan";
+      };
+      languages.Nix.language_servers = [
+        "nixd"
+        "!nil"
+      ];
+      lsp = {
+        nixd.settings.options = {
+          nixos.expr = "(${flake}).nixosConfigurations.nixos.options";
+          home-manager.expr = "(${flake}).nixosConfigurations.nixos.options.home-manager.users.type.getSubOptions [ ]";
+        };
+        vtsls = {
+          settings = {
+            typescript.updateImportsOnFileMove.enabled = "always";
+            javascript.updateImportsOnFileMove.enabled = "always";
+          };
+          enable_lsp_tasks = true;
+        };
+      };
     };
   };
 
