@@ -20,6 +20,12 @@
   networking.networkmanager.enable = true;
   services.resolved.enable = true;
 
+  hardware.enableRedistributableFirmware = true;
+  hardware.bluetooth = {
+    enable = true;
+    settings.General.Experimental = true;
+  };
+
   time.timeZone = "America/Los_Angeles";
   i18n.defaultLocale = "en_US.UTF-8";
   console.keyMap = "us";
@@ -47,6 +53,8 @@
       PermitRootLogin = "no";
     };
   };
+
+  nixpkgs.config.allowUnfree = true;
 
   nix.settings = {
     experimental-features = [ "nix-command" "flakes" ];
@@ -81,6 +89,11 @@
   programs.starship = {
     enable = true;
     presets = [ "pure-preset" ];
+  };
+  programs.nix-ld.enable = true;
+  programs.appimage = {
+    enable = true;
+    binfmt = true;
   };
 
   services.displayManager.dux-greeter = {
