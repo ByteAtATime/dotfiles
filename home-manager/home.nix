@@ -1,4 +1,9 @@
-{ config, pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 
 let
   dotfiles =
@@ -95,6 +100,30 @@ in
         };
       };
     };
+  };
+
+  home.packages = [
+    (pkgs.callPackage ../pkgs/claude-desktop/package.nix {
+      commandLineArgs = "--password-store=gnome-libsecret";
+    })
+  ];
+
+  programs.brave.enable = true;
+
+  xdg.mimeApps = {
+    enable = true;
+    defaultApplications =
+      lib.genAttrs [
+        "text/html"
+        "application/xhtml+xml"
+        "x-scheme-handler/http"
+        "x-scheme-handler/https"
+        "x-scheme-handler/about"
+        "x-scheme-handler/unknown"
+      ] (_: "brave-browser.desktop")
+      // {
+        "x-scheme-handler/claude" = "com.anthropic.Claude.desktop";
+      };
   };
 
   home.stateVersion = "26.11";
