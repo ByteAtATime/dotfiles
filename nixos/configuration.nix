@@ -115,6 +115,7 @@
   security.rtkit.enable = true;
 
   environment.systemPackages = with pkgs; [
+    adwaita-icon-theme
     bat
     btop
     duf
