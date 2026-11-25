@@ -334,5 +334,10 @@
   "currentThemeName": "purple",
   "currentThemeCategory": "generic",
   "blurBorderEnabled": false,
-  "niriLayoutGapsOverride": 16
+  "niriLayoutGapsOverride": 16,
+  "animationDuration": 150,
+  "springBounce": 1,
+  "motionEffect": 0,
+  "enableRippleEffects": true,
+  "reduceMotion": false
 }
