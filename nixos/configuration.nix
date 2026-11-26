@@ -159,6 +159,7 @@
     lsof
     nautilus
     pciutils
+    playerctl
     pv
     ripgrep
     rsync

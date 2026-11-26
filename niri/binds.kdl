@@ -13,16 +13,16 @@ binds {
     XF86MonBrightnessUp { spawn-sh "dms ipc call brightness increment 5 ''"; }
     XF86MonBrightnessDown { spawn-sh "dms ipc call brightness decrement 5 ''"; }
 
-    /-XF86AudioPlay { spawn "playerctl" "play-pause"; }
-    /-XF86AudioNext { spawn "playerctl" "next"; }
-    /-XF86AudioPrev { spawn "playerctl" "previous"; }
-    /-XF86AudioStop { spawn "playerctl" "stop"; }
+    XF86AudioPlay { spawn "playerctl" "play-pause"; }
+    XF86AudioNext { spawn "playerctl" "next"; }
+    XF86AudioPrev { spawn "playerctl" "previous"; }
+    XF86AudioStop { spawn "playerctl" "stop"; }
 
     Mod+Q repeat=false { close-window; }
 
     Mod+T hotkey-overlay-title="Open a Terminal: ghostty" { spawn-sh "ghostty --gtk-single-instance=true"; }
-    /-Mod+F hotkey-overlay-title="Open a File Manager: nautilus" { spawn "nautilus"; }
-    /-Mod+B hotkey-overlay-title="Open a Browser: brave" { spawn "brave"; }
+    Mod+F hotkey-overlay-title="Open a File Manager: nautilus" { spawn "nautilus"; }
+    Mod+B hotkey-overlay-title="Open a Browser: brave-origin" { spawn "brave-origin"; }
     Super+Shift+F23 { spawn-sh "dms ipc call bar toggle index 0"; }
 
     /-Mod+Shift+P { spawn-sh "hyprpicker --autocopy --lowercase-hex"; }
