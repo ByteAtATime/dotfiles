@@ -9,6 +9,18 @@ let
   dotfiles =
     path: config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/.dotfiles/${path}";
   flake = ''builtins.getFlake "${config.home.homeDirectory}/.dotfiles"'';
+  gtkBookmarks = pkgs.writeText "gtk-bookmarks" (
+    lib.concatMapStrings (dir: "file://${dir}\n") (
+      with config.xdg.userDirs;
+      [
+        documents
+        music
+        pictures
+        videos
+        download
+      ]
+    )
+  );
 in
 {
   xdg.configFile = {
@@ -109,6 +121,16 @@ in
   ];
 
   programs.brave.enable = true;
+
+  xdg.userDirs = {
+    enable = true;
+    createDirectories = true;
+  };
+
+  home.activation.seedGtkBookmarks = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+    bookmarks=${lib.escapeShellArg "${config.xdg.configHome}/gtk-3.0/bookmarks"}
+    [[ -e $bookmarks ]] || run install -Dm644 ${gtkBookmarks} "$bookmarks"
+  '';
 
   xdg.mimeApps = {
     enable = true;
