@@ -120,7 +120,7 @@ in
     })
   ];
 
-  programs.brave.enable = true;
+  programs.brave-origin.enable = true;
 
   xdg.userDirs = {
     enable = true;
@@ -142,7 +142,7 @@ in
         "x-scheme-handler/https"
         "x-scheme-handler/about"
         "x-scheme-handler/unknown"
-      ] (_: "brave-browser.desktop")
+      ] (_: "brave-origin.desktop")
       // {
         "x-scheme-handler/claude" = "com.anthropic.Claude.desktop";
       };
