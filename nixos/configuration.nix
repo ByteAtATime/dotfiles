@@ -18,7 +18,33 @@
 
   networking.hostName = "nixos";
   networking.networkmanager.enable = true;
+  networking.nftables = {
+    enable = true;
+    tables.mullvad-tailscale = {
+      family = "inet";
+      content = ''
+        chain output {
+          type route hook output priority -100; policy accept;
+          meta mark & 0xff0000 == 0x80000 meta mark set 0
+          ip daddr 100.64.0.0/10 ct mark set 0x00000f41 meta mark set 0x6d6f6c65
+          ip6 daddr fd7a:115c:a1e0::/48 ct mark set 0x00000f41 meta mark set 0x6d6f6c65
+        }
+
+        chain prerouting {
+          type filter hook prerouting priority mangle; policy accept;
+          iifname "tailscale0" ct mark set 0x00000f41 meta mark set 0x6d6f6c65
+        }
+      '';
+    };
+  };
   services.resolved.enable = true;
+  services.mullvad-vpn = {
+    enable = true;
+    enableEarlyBootBlocking = true;
+    gui.enable = true;
+  };
+  services.tailscale.enable = true;
+  systemd.services.tailscaled.environment.TS_DEBUG_FIREWALL_MODE = "nftables";
 
   hardware.enableRedistributableFirmware = true;
   hardware.bluetooth = {
